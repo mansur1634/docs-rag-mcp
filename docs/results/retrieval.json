@@ -1,0 +1,1387 @@
+{
+  "index": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "chunk_params": {
+      "target_words": 180,
+      "overlap_words": 30,
+      "min_words": 40
+    },
+    "corpus_hash": "871612629da8a5f2827235184c5bd508cf272753b6eafcdee9b48d370274e00f",
+    "n_files": 87,
+    "n_chunks": 807,
+    "dim": 384,
+    "build_seconds": 94.58,
+    "created_utc": "2026-12-07T04:32:35Z"
+  },
+  "n_questions": 50,
+  "modes": {
+    "bm25": {
+      "overall": {
+        "n": 50,
+        "hit@1": 0.56,
+        "hit@5": 0.8,
+        "mrr@10": 0.6570555555555555,
+        "recall@5": 0.74,
+        "latency_mean_ms": 2.045946000216645,
+        "latency_p95_ms": 2.9062949999570264
+      },
+      "by_type": {
+        "keyword": {
+          "n": 15,
+          "hit@1": 0.7333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.8555555555555556,
+          "recall@5": 1.0,
+          "latency_mean_ms": 1.2681133334505528,
+          "latency_p95_ms": 1.990089999890187
+        },
+        "multi": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@5": 0.9,
+          "mrr@10": 0.7833333333333333,
+          "recall@5": 0.6,
+          "latency_mean_ms": 2.6300000004994217,
+          "latency_p95_ms": 2.9343449994485127
+        },
+        "paraphrase": {
+          "n": 25,
+          "hit@1": 0.4,
+          "hit@5": 0.64,
+          "mrr@10": 0.48744444444444446,
+          "recall@5": 0.64,
+          "latency_mean_ms": 2.27902400016319,
+          "latency_p95_ms": 2.9036200008704323
+        }
+      },
+      "per_question": [
+        {
+          "id": "q01",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 0.51
+        },
+        {
+          "id": "q02",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 2.44
+        },
+        {
+          "id": "q03",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 0.83
+        },
+        {
+          "id": "q04",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.48
+        },
+        {
+          "id": "q05",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.04
+        },
+        {
+          "id": "q06",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 0.84
+        },
+        {
+          "id": "q07",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 1.36
+        },
+        {
+          "id": "q08",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.52
+        },
+        {
+          "id": "q09",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.59
+        },
+        {
+          "id": "q10",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.8
+        },
+        {
+          "id": "q11",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 0.65
+        },
+        {
+          "id": "q12",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.19
+        },
+        {
+          "id": "q13",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 0.86
+        },
+        {
+          "id": "q14",
+          "type": "keyword",
+          "first_hit_rank": 3,
+          "ms": 1.39
+        },
+        {
+          "id": "q15",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1.52
+        },
+        {
+          "id": "q16",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 2.41
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.32
+        },
+        {
+          "id": "q18",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 3.64
+        },
+        {
+          "id": "q19",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 1.95
+        },
+        {
+          "id": "q20",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.72
+        },
+        {
+          "id": "q21",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.21
+        },
+        {
+          "id": "q22",
+          "type": "paraphrase",
+          "first_hit_rank": 8,
+          "ms": 1.47
+        },
+        {
+          "id": "q23",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.43
+        },
+        {
+          "id": "q24",
+          "type": "paraphrase",
+          "first_hit_rank": 4,
+          "ms": 2.78
+        },
+        {
+          "id": "q25",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.58
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 2.18
+        },
+        {
+          "id": "q27",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.16
+        },
+        {
+          "id": "q28",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1.47
+        },
+        {
+          "id": "q29",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1.73
+        },
+        {
+          "id": "q30",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.74
+        },
+        {
+          "id": "q31",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.42
+        },
+        {
+          "id": "q32",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 2.28
+        },
+        {
+          "id": "q33",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 1.56
+        },
+        {
+          "id": "q34",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 1.87
+        },
+        {
+          "id": "q35",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.28
+        },
+        {
+          "id": "q36",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.75
+        },
+        {
+          "id": "q37",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.93
+        },
+        {
+          "id": "q38",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 2.19
+        },
+        {
+          "id": "q39",
+          "type": "paraphrase",
+          "first_hit_rank": 5,
+          "ms": 1.96
+        },
+        {
+          "id": "q40",
+          "type": "paraphrase",
+          "first_hit_rank": 9,
+          "ms": 1.95
+        },
+        {
+          "id": "q41",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.8
+        },
+        {
+          "id": "q42",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.47
+        },
+        {
+          "id": "q43",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.59
+        },
+        {
+          "id": "q44",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.42
+        },
+        {
+          "id": "q45",
+          "type": "multi",
+          "first_hit_rank": 3,
+          "ms": 2.7
+        },
+        {
+          "id": "q46",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.99
+        },
+        {
+          "id": "q47",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.87
+        },
+        {
+          "id": "q48",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 2.77
+        },
+        {
+          "id": "q49",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 2.23
+        },
+        {
+          "id": "q50",
+          "type": "multi",
+          "first_hit_rank": null,
+          "ms": 2.47
+        }
+      ]
+    },
+    "vector": {
+      "overall": {
+        "n": 50,
+        "hit@1": 0.6,
+        "hit@5": 0.88,
+        "mrr@10": 0.7216666666666667,
+        "recall@5": 0.83,
+        "latency_mean_ms": 8.493795999893337,
+        "latency_p95_ms": 11.904460000368998
+      },
+      "by_type": {
+        "keyword": {
+          "n": 15,
+          "hit@1": 0.8,
+          "hit@5": 1.0,
+          "mrr@10": 0.9,
+          "recall@5": 1.0,
+          "latency_mean_ms": 8.63502666640367,
+          "latency_p95_ms": 14.87168000057863
+        },
+        "multi": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@5": 1.0,
+          "mrr@10": 0.825,
+          "recall@5": 0.75,
+          "latency_mean_ms": 8.679109999866341,
+          "latency_p95_ms": 9.923909999633905
+        },
+        "paraphrase": {
+          "n": 25,
+          "hit@1": 0.44,
+          "hit@5": 0.76,
+          "mrr@10": 0.5733333333333334,
+          "recall@5": 0.76,
+          "latency_mean_ms": 8.334931999997934,
+          "latency_p95_ms": 11.224840000068067
+        }
+      },
+      "per_question": [
+        {
+          "id": "q01",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.2
+        },
+        {
+          "id": "q02",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 9.03
+        },
+        {
+          "id": "q03",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 6.81
+        },
+        {
+          "id": "q04",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 13.57
+        },
+        {
+          "id": "q05",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 17.92
+        },
+        {
+          "id": "q06",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.0
+        },
+        {
+          "id": "q07",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.68
+        },
+        {
+          "id": "q08",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 6.8
+        },
+        {
+          "id": "q09",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.75
+        },
+        {
+          "id": "q10",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.66
+        },
+        {
+          "id": "q11",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 6.33
+        },
+        {
+          "id": "q12",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.52
+        },
+        {
+          "id": "q13",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 8.67
+        },
+        {
+          "id": "q14",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 7.29
+        },
+        {
+          "id": "q15",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 8.29
+        },
+        {
+          "id": "q16",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 10.43
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 8.66
+        },
+        {
+          "id": "q18",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 12.3
+        },
+        {
+          "id": "q19",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 7.2
+        },
+        {
+          "id": "q20",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 10.22
+        },
+        {
+          "id": "q21",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 8.95
+        },
+        {
+          "id": "q22",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 7.56
+        },
+        {
+          "id": "q23",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 8.88
+        },
+        {
+          "id": "q24",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 11.42
+        },
+        {
+          "id": "q25",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 8.88
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 6.57
+        },
+        {
+          "id": "q27",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 7.76
+        },
+        {
+          "id": "q28",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 6.58
+        },
+        {
+          "id": "q29",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 7.67
+        },
+        {
+          "id": "q30",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 8.73
+        },
+        {
+          "id": "q31",
+          "type": "paraphrase",
+          "first_hit_rank": 6,
+          "ms": 7.96
+        },
+        {
+          "id": "q32",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 7.41
+        },
+        {
+          "id": "q33",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 6.97
+        },
+        {
+          "id": "q34",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 6.7
+        },
+        {
+          "id": "q35",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 7.52
+        },
+        {
+          "id": "q36",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 9.22
+        },
+        {
+          "id": "q37",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 10.37
+        },
+        {
+          "id": "q38",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 6.71
+        },
+        {
+          "id": "q39",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 6.53
+        },
+        {
+          "id": "q40",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 7.16
+        },
+        {
+          "id": "q41",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 8.98
+        },
+        {
+          "id": "q42",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 8.44
+        },
+        {
+          "id": "q43",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 8.38
+        },
+        {
+          "id": "q44",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 8.02
+        },
+        {
+          "id": "q45",
+          "type": "multi",
+          "first_hit_rank": 4,
+          "ms": 8.31
+        },
+        {
+          "id": "q46",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 10.41
+        },
+        {
+          "id": "q47",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 9.33
+        },
+        {
+          "id": "q48",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 8.98
+        },
+        {
+          "id": "q49",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 7.35
+        },
+        {
+          "id": "q50",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 8.59
+        }
+      ]
+    },
+    "hybrid": {
+      "overall": {
+        "n": 50,
+        "hit@1": 0.66,
+        "hit@5": 0.9,
+        "mrr@10": 0.7497777777777778,
+        "recall@5": 0.85,
+        "latency_mean_ms": 10.50266999998712,
+        "latency_p95_ms": 13.647435001621488
+      },
+      "by_type": {
+        "keyword": {
+          "n": 15,
+          "hit@1": 0.8,
+          "hit@5": 1.0,
+          "mrr@10": 0.888888888888889,
+          "recall@5": 1.0,
+          "latency_mean_ms": 8.38613333326066,
+          "latency_p95_ms": 10.518320000846868
+        },
+        "multi": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@5": 1.0,
+          "mrr@10": 0.77,
+          "recall@5": 0.75,
+          "latency_mean_ms": 12.284390000422718,
+          "latency_p95_ms": 13.937284999883559
+        },
+        "paraphrase": {
+          "n": 25,
+          "hit@1": 0.6,
+          "hit@5": 0.8,
+          "mrr@10": 0.6582222222222223,
+          "recall@5": 0.8,
+          "latency_mean_ms": 11.059903999848757,
+          "latency_p95_ms": 13.648360001388937
+        }
+      },
+      "per_question": [
+        {
+          "id": "q01",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 6.83
+        },
+        {
+          "id": "q02",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 11.2
+        },
+        {
+          "id": "q03",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.38
+        },
+        {
+          "id": "q04",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 10.23
+        },
+        {
+          "id": "q05",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 8.18
+        },
+        {
+          "id": "q06",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.37
+        },
+        {
+          "id": "q07",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 9.22
+        },
+        {
+          "id": "q08",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.02
+        },
+        {
+          "id": "q09",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 8.97
+        },
+        {
+          "id": "q10",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 9.17
+        },
+        {
+          "id": "q11",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 6.85
+        },
+        {
+          "id": "q12",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.71
+        },
+        {
+          "id": "q13",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 7.19
+        },
+        {
+          "id": "q14",
+          "type": "keyword",
+          "first_hit_rank": 3,
+          "ms": 8.5
+        },
+        {
+          "id": "q15",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 9.97
+        },
+        {
+          "id": "q16",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 12.7
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 10.02
+        },
+        {
+          "id": "q18",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 13.65
+        },
+        {
+          "id": "q19",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 9.12
+        },
+        {
+          "id": "q20",
+          "type": "paraphrase",
+          "first_hit_rank": 3,
+          "ms": 14.09
+        },
+        {
+          "id": "q21",
+          "type": "paraphrase",
+          "first_hit_rank": 5,
+          "ms": 13.46
+        },
+        {
+          "id": "q22",
+          "type": "paraphrase",
+          "first_hit_rank": 4,
+          "ms": 9.16
+        },
+        {
+          "id": "q23",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 12.55
+        },
+        {
+          "id": "q24",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 11.91
+        },
+        {
+          "id": "q25",
+          "type": "paraphrase",
+          "first_hit_rank": 9,
+          "ms": 11.59
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 10.36
+        },
+        {
+          "id": "q27",
+          "type": "paraphrase",
+          "first_hit_rank": 9,
+          "ms": 11.23
+        },
+        {
+          "id": "q28",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 9.15
+        },
+        {
+          "id": "q29",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 10.08
+        },
+        {
+          "id": "q30",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 13.25
+        },
+        {
+          "id": "q31",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 11.9
+        },
+        {
+          "id": "q32",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 10.99
+        },
+        {
+          "id": "q33",
+          "type": "paraphrase",
+          "first_hit_rank": 5,
+          "ms": 9.0
+        },
+        {
+          "id": "q34",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 9.74
+        },
+        {
+          "id": "q35",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 10.86
+        },
+        {
+          "id": "q36",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 11.49
+        },
+        {
+          "id": "q37",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 13.65
+        },
+        {
+          "id": "q38",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 8.92
+        },
+        {
+          "id": "q39",
+          "type": "paraphrase",
+          "first_hit_rank": 4,
+          "ms": 8.5
+        },
+        {
+          "id": "q40",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 9.11
+        },
+        {
+          "id": "q41",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 12.9
+        },
+        {
+          "id": "q42",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 12.53
+        },
+        {
+          "id": "q43",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 13.04
+        },
+        {
+          "id": "q44",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 11.99
+        },
+        {
+          "id": "q45",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 11.53
+        },
+        {
+          "id": "q46",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 13.54
+        },
+        {
+          "id": "q47",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 14.26
+        },
+        {
+          "id": "q48",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 11.76
+        },
+        {
+          "id": "q49",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 9.82
+        },
+        {
+          "id": "q50",
+          "type": "multi",
+          "first_hit_rank": 5,
+          "ms": 11.47
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "overall": {
+        "n": 50,
+        "hit@1": 0.66,
+        "hit@5": 0.94,
+        "mrr@10": 0.7800238095238095,
+        "recall@5": 0.88,
+        "latency_mean_ms": 1389.3333319998783,
+        "latency_p95_ms": 1770.4106199993475
+      },
+      "by_type": {
+        "keyword": {
+          "n": 15,
+          "hit@1": 0.7333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.8666666666666667,
+          "recall@5": 1.0,
+          "latency_mean_ms": 1348.5258933336202,
+          "latency_p95_ms": 1571.4019600000026
+        },
+        "multi": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@5": 1.0,
+          "mrr@10": 0.8083333333333333,
+          "recall@5": 0.7,
+          "latency_mean_ms": 1396.9436999999743,
+          "latency_p95_ms": 1762.7289050004038
+        },
+        "paraphrase": {
+          "n": 25,
+          "hit@1": 0.6,
+          "hit@5": 0.88,
+          "mrr@10": 0.7167142857142857,
+          "recall@5": 0.88,
+          "latency_mean_ms": 1410.7736479995947,
+          "latency_p95_ms": 1761.451259997557
+        }
+      },
+      "per_question": [
+        {
+          "id": "q01",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1485.0
+        },
+        {
+          "id": "q02",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1108.08
+        },
+        {
+          "id": "q03",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1371.79
+        },
+        {
+          "id": "q04",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1365.92
+        },
+        {
+          "id": "q05",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 1372.11
+        },
+        {
+          "id": "q06",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 1464.99
+        },
+        {
+          "id": "q07",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 1378.87
+        },
+        {
+          "id": "q08",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 989.67
+        },
+        {
+          "id": "q09",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1346.86
+        },
+        {
+          "id": "q10",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1278.07
+        },
+        {
+          "id": "q11",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1410.16
+        },
+        {
+          "id": "q12",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1773.01
+        },
+        {
+          "id": "q13",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1098.6
+        },
+        {
+          "id": "q14",
+          "type": "keyword",
+          "first_hit_rank": 2,
+          "ms": 1462.55
+        },
+        {
+          "id": "q15",
+          "type": "keyword",
+          "first_hit_rank": 1,
+          "ms": 1322.2
+        },
+        {
+          "id": "q16",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1204.26
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1626.51
+        },
+        {
+          "id": "q18",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1738.32
+        },
+        {
+          "id": "q19",
+          "type": "paraphrase",
+          "first_hit_rank": null,
+          "ms": 1347.28
+        },
+        {
+          "id": "q20",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1702.52
+        },
+        {
+          "id": "q21",
+          "type": "paraphrase",
+          "first_hit_rank": 5,
+          "ms": 1733.14
+        },
+        {
+          "id": "q22",
+          "type": "paraphrase",
+          "first_hit_rank": 4,
+          "ms": 1674.38
+        },
+        {
+          "id": "q23",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1166.76
+        },
+        {
+          "id": "q24",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1475.19
+        },
+        {
+          "id": "q25",
+          "type": "paraphrase",
+          "first_hit_rank": 8,
+          "ms": 1126.28
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1362.38
+        },
+        {
+          "id": "q27",
+          "type": "paraphrase",
+          "first_hit_rank": 5,
+          "ms": 1382.69
+        },
+        {
+          "id": "q28",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1513.83
+        },
+        {
+          "id": "q29",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1104.42
+        },
+        {
+          "id": "q30",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1414.38
+        },
+        {
+          "id": "q31",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 1526.81
+        },
+        {
+          "id": "q32",
+          "type": "paraphrase",
+          "first_hit_rank": 7,
+          "ms": 1150.72
+        },
+        {
+          "id": "q33",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 1774.84
+        },
+        {
+          "id": "q34",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1201.24
+        },
+        {
+          "id": "q35",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1232.58
+        },
+        {
+          "id": "q36",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1091.95
+        },
+        {
+          "id": "q37",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1767.23
+        },
+        {
+          "id": "q38",
+          "type": "paraphrase",
+          "first_hit_rank": 1,
+          "ms": 1171.29
+        },
+        {
+          "id": "q39",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 1238.21
+        },
+        {
+          "id": "q40",
+          "type": "paraphrase",
+          "first_hit_rank": 2,
+          "ms": 1542.12
+        },
+        {
+          "id": "q41",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1517.8
+        },
+        {
+          "id": "q42",
+          "type": "multi",
+          "first_hit_rank": 2,
+          "ms": 1749.83
+        },
+        {
+          "id": "q43",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 963.52
+        },
+        {
+          "id": "q44",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1455.38
+        },
+        {
+          "id": "q45",
+          "type": "multi",
+          "first_hit_rank": 4,
+          "ms": 1421.05
+        },
+        {
+          "id": "q46",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1738.2
+        },
+        {
+          "id": "q47",
+          "type": "multi",
+          "first_hit_rank": 3,
+          "ms": 779.46
+        },
+        {
+          "id": "q48",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1347.99
+        },
+        {
+          "id": "q49",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1773.28
+        },
+        {
+          "id": "q50",
+          "type": "multi",
+          "first_hit_rank": 1,
+          "ms": 1222.92
+        }
+      ]
+    }
+  }
+}

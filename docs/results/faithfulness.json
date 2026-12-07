@@ -1,0 +1,16 @@
+{
+  "hybrid_rerank": {
+    "n": 60,
+    "answer_rate": 0.7833333333333333,
+    "faithfulness": 0.9787234042553191,
+    "refusals": 13,
+    "correct_refusal_rate": 1.0
+  },
+  "bm25": {
+    "n": 60,
+    "answer_rate": 0.7,
+    "faithfulness": 0.9761904761904762,
+    "refusals": 18,
+    "correct_refusal_rate": 1.0
+  }
+}
