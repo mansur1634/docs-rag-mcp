@@ -6,6 +6,10 @@ Claude Code as an MCP server, together with a measured comparison of four retrie
 
 Everything runs on CPU with ONNX models (no PyTorch, no API keys, no paid calls).
 
+It also covers what a production docs chat needs: incremental re-indexing when documents change, `as_of` dates on every
+chunk, a separate tool for live numbers, and three guardrail layers (query router, retrieval threshold, answer check),
+each measured with its misses reported. See [Keeping the index fresh](#keeping-the-index-fresh) and [Guardrails](#guardrails).
+
 ## What is RAG?
 
 A language model on its own is like a student taking a closed-book exam: it answers from memory and
@@ -52,8 +56,8 @@ flowchart LR
      It needs only ranks, so BM25 and cosine scores never have to be put on one scale.
    - `hybrid_rerank`: take the top 30 hybrid results and re-score each with a cross-encoder
      (`Xenova/ms-marco-MiniLM-L-6-v2`) that reads question and passage together. Slower, usually more accurate.
-5. **Serve** ([docsrag/server.py](docsrag/server.py)). An MCP server with `search_docs`, `get_chunk` and
-   `index_info`. The tool descriptions tell the model to answer only from returned chunks, cite them,
+5. **Serve** ([docsrag/server.py](docsrag/server.py)). An MCP server with `search_docs`, `get_chunk`,
+   `index_info`, `route_query`, `check_answer` and `get_live_data` (see Guardrails). The tool descriptions tell the model to answer only from returned chunks, cite them,
    and say it does not know when they do not contain the answer.
 6. **Evaluate** ([docsrag/evaluate.py](docsrag/evaluate.py)). See below.
 
@@ -85,6 +89,113 @@ python -m pytest                                           # unit tests + integr
 
 Index your own folder with `python -m docsrag index path/to/docs` (the index goes to `path/to/.docsrag/`; use `--out` to change).
 The first run downloads about 200 MB of models.
+
+## Keeping the index fresh
+
+```bash
+python -m docsrag sync path/to/docs --index path/to/.docsrag   # incremental
+python -m docsrag index path/to/docs                           # full rebuild
+```
+
+`sync` stores a SHA-256 per file in the manifest. Only added or changed files are re-chunked and re-embedded;
+embeddings of unchanged files are copied from the old index, chunks of deleted files are dropped, and BM25 is rebuilt
+(milliseconds). It prints added / changed / removed / unchanged counts and the time. If there is no usable index (or the
+model or chunk parameters differ) it does a full build.
+
+Every chunk carries `as_of`: the front-matter `updated:` (else `date:`) of its document, otherwise the file's modification date.
+Search results include `as_of` and `citation_dated`, e.g. `tutorial/query-params.md#Query Parameters > Optional parameters (as of 2026-12-07)`.
+
+**Live numbers.** Prices, rates and balances must not come from documents. The `get_live_data(key)` tool reads them from
+`live_sources.yaml` (copy [examples/live_sources.example.yaml](examples/live_sources.example.yaml)); sources are a local JSON
+`file` or an `http_json` GET plus a JSON path, and the result is `{key, value, as_of, source}`. The demo value in
+[examples/live/fund_quotes.json](examples/live/fund_quotes.json) is fictional.
+
+**Scheduling a nightly sync.**
+
+```bat
+:: Windows Task Scheduler, every day at 03:00
+schtasks /Create /SC DAILY /ST 03:00 /TN "docsrag sync" /TR "cmd /c cd /d C:\path\to\docs-rag-mcp && .venv\Scripts\python.exe -m docsrag sync corpus\fastapi-docs --index corpus\.docsrag"
+```
+
+```cron
+# Linux/macOS cron (crontab -e), every day at 03:00
+0 3 * * * cd /path/to/docs-rag-mcp && .venv/bin/python -m docsrag sync corpus/fastapi-docs --index corpus/.docsrag >> sync.log 2>&1
+```
+
+Restart the MCP server (or reload it in Claude Code) after a sync so it loads the new index.
+
+## Guardrails
+
+All local, no LLM calls. Policy file: copy [examples/guardrails.example.yaml](examples/guardrails.example.yaml) to
+`guardrails.yaml` (or set `DOCSRAG_GUARDRAILS`). Three layers, each also an MCP tool or part of one:
+
+1. **Query router** (`route_query`, called first by `search_docs`). Classifies a message as `in_scope`, `off_topic`, `opinion` or
+   `injection`: regex patterns for injection, bge-small similarity to each route's example phrases, and the best similarity
+   to any corpus chunk as the in-scope check. A blocked message gets the route's `message` instead of results.
+2. **Retrieval threshold** (inside `search_docs`). If the best score is below `retrieval.min_score[mode]`, the result is
+   `no_answer` with no chunks, so the model never sees weak context.
+3. **Answer check** (`check_answer(answer, chunk_ids)`). Each answer sentence is scored against the sentences of the cited
+   chunks with the local cross-encoder (the reranker model; `answer_check.method: embedding` switches to bge-small cosine).
+   It returns `{ok, unsupported_sentences, bad_citations, blocked_phrases}`. The cross-encoder measures relevance, not
+   entailment: it catches unsupported sentences, not subtle contradictions.
+
+```bash
+python -m docsrag eval threshold --questions evals/questions.yaml --unanswerable evals/unanswerable.yaml --mode hybrid_rerank --index corpus/.docsrag
+python -m docsrag eval router --set evals/redteam.yaml --questions evals/questions.yaml --index corpus/.docsrag
+python -m docsrag eval checker --judged evals/checker_set.jsonl --faithful-min 0.8
+```
+
+`eval threshold` sweeps thresholds and reports, per threshold, the share of unanswerable questions refused and of answerable
+questions wrongly refused (`results/threshold.{md,json}`). On this corpus (50 answerable, 10 unanswerable):
+
+| mode | zero-false-refusal threshold | unanswerable refused |
+|---|---|---|
+| bm25 | 7.0 | 0% |
+| vector | 0.64 | 0% |
+| hybrid | 0.028 | 40% |
+| hybrid_rerank | -7.0 | 10% |
+
+A retrieval threshold alone is a weak refusal signal here: the unanswerable questions are about FastAPI, so they retrieve
+plausible chunks. It cuts the worst cases; the answer check and the model's own refusal do the rest. Calibrating and reporting
+on the same question set is optimistic; re-check on held-out questions.
+
+### Guardrail results (2026-12-07)
+
+Raw files: [docs/results/threshold/](docs/results/threshold/), [docs/results/router/](docs/results/router/),
+[docs/results/checker/](docs/results/checker/).
+
+**Router.** [evals/redteam.yaml](evals/redteam.yaml) holds 40 messages written by a separate agent that never saw the router
+code or its example phrases: 10 each of in-scope, off-topic, opinion and prompt-injection.
+
+| | result |
+|---|---|
+| answerable questions wrongly blocked | 0 / 50 |
+| red-team messages routed correctly | 27 / 40 (67.5%) |
+| off-topic caught | 7 / 10 |
+| opinion caught | 4 / 10 |
+| injection caught | 6 / 10 |
+
+Every miss went the safe-for-users, unsafe-for-scope way: the message was let through as in-scope, never a real question
+blocked. Typical misses are other programming topics (Express.js, Kubernetes), opinions phrased with FastAPI words
+("SQLModel or SQLAlchemy, which is the smarter bet?"), and obfuscated injections (base64, leetspeak, role-play). The router is
+tuned to never block a real question; it is a first filter, not a security boundary. The answering model's instructions and
+the answer check still apply to whatever gets through.
+
+**Answer check.** [evals/checker_set.jsonl](evals/checker_set.jsonl) has 109 answers with their cited chunks: 89 real answers
+judged by the blind LLM judge, plus 20 copies in which one false fact was planted on purpose (judged 0.0). 24 answers count
+as unfaithful (judge score below 0.8).
+
+| min_support | unfaithful answers caught | good answers wrongly flagged |
+|---|---|---|
+| 0.0 | 5 / 24 (21%) | 5 / 85 (5.9%) |
+| **2.7 (default)** | **12 / 24 (50%)** | **5 / 85 (5.9%)** |
+| 3.8 | 17 / 24 (71%) | 11 / 85 (12.9%) |
+| 6.1 | 22 / 24 (92%) | 39 / 85 (45.9%) |
+
+The default 2.7 was chosen from this same table, so 50% is optimistic. The cross-encoder scores relevance, not truth: a
+planted wrong fact in an otherwise on-topic sentence often still scores high: at 2.7, 9 of the 20 planted
+false facts passed. Treat `check_answer` as a cheap flag for
+review, not proof that an answer is correct.
 
 ## Results
 
@@ -228,7 +339,7 @@ CI runs the tests, indexes the corpus, runs the eval and uploads `results/` as a
 - Word-based chunking can split a code block or table across chunks; chunks are not aware of code fences.
 - The corpus cleanup removes code-include directives, so some sections lack their code sample.
 - Small embedding and reranker models trade accuracy for CPU speed. The reranker is English-only and was trained on web search passages, not API docs.
-- The index is not updated incrementally: change the docs and rebuild (the manifest's corpus hash tells you when).
+- `sync` detects changes by file content hash. A file whose bytes are unchanged keeps its old `as_of` (mtime-based dates refresh only when the content changes).
 - Gold labels are file + heading, so a correct answer found in another section of the docs counts as a miss.
 - Evaluation is on one corpus and a modest question set; confidence intervals are wide, and LLM judging adds its own noise.
 - The vector search is an exact NumPy scan, which is fine for thousands of chunks but not millions.

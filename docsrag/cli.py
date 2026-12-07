@@ -1,9 +1,10 @@
 """Command line: ``python -m docsrag <command>``.
 
-    index <docs_dir> [--out DIR]          build and save an index
+    index <docs_dir> [--out DIR]          build and save an index (full rebuild)
+    sync <docs_dir> [--index DIR]         incremental update: only added/changed files are re-embedded
     search "<query>" --index DIR [--mode] try a query
     serve --index DIR                     start the MCP server (stdio)
-    eval run|answers-prep|faithfulness-aggregate ...
+    eval run|answers-prep|faithfulness-aggregate|threshold|router|checker ...
 """
 from __future__ import annotations
 
@@ -39,6 +40,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--overlap-words", type=int, default=30)
     p.add_argument("--min-words", type=int, default=40)
 
+    p = sub.add_parser("sync", help="incrementally update an index (re-embed only added/changed files)")
+    p.add_argument("docs_dir")
+    p.add_argument("--index", help="index dir (default: <docs_dir>/../.docsrag)")
+
     p = sub.add_parser("search", help="search an index")
     p.add_argument("query")
     p.add_argument("--mode", choices=MODES, default="hybrid_rerank")
@@ -63,6 +68,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-k", type=int, default=5)
     _index_arg(p)
 
+    p = e.add_parser("threshold", help="sweep retrieval-score thresholds; write results/threshold.{md,json}")
+    p.add_argument("--questions", required=True, help="answerable questions YAML")
+    p.add_argument("--unanswerable", required=True, help="unanswerable questions YAML")
+    p.add_argument("--mode", nargs="+", choices=MODES, default=["hybrid_rerank"])
+    p.add_argument("--out", default="results")
+    _index_arg(p)
+
+    p = e.add_parser("router", help="precision/recall of the query router on a labelled set; write results/router.{md,json}")
+    p.add_argument("--set", required=True, help="YAML list of {id, text, expected}")
+    p.add_argument("--questions", default="evals/questions.yaml", help="answerable questions (all expected in_scope) for the false-block rate")
+    p.add_argument("--policy", help="guardrails.yaml (default: $DOCSRAG_GUARDRAILS, ./guardrails.yaml, built-in defaults)")
+    p.add_argument("--out", default="results")
+    _index_arg(p)
+
+    p = e.add_parser("checker", help="agreement of check_answer with judged answers; write results/checker.{md,json}")
+    p.add_argument("--judged", required=True, help='JSONL of {task_id, answer, refused, chunks:[{chunk_id,citation,text}], faithful}')
+    p.add_argument("--faithful-min", type=float, default=0.8, help="judge counts faithful >= this as OK")
+    p.add_argument("--policy")
+    p.add_argument("--out", default="results")
+
     p = e.add_parser("faithfulness-aggregate", help="summarise judge verdicts JSONL")
     p.add_argument("--judge", required=True, help="JSONL of {id, mode, faithful, answered, correct_refusal}")
     p.add_argument("--out", default="results")
@@ -81,6 +106,17 @@ def main(argv: list[str] | None = None) -> None:
         m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
         print(f"indexed {m['n_files']} files -> {m['n_chunks']} chunks in {m['build_seconds']}s -> {out}")
 
+    elif args.cmd == "sync":
+        from docsrag.index import sync_index
+
+        r = sync_index(args.docs_dir, args.index)
+        kind = "full build (no usable index)" if r["full_rebuild"] else "incremental"
+        print(f"sync [{kind}]: {len(r['added'])} added, {len(r['changed'])} changed, {len(r['removed'])} removed, "
+              f"{len(r['unchanged'])} unchanged; re-embedded {r['n_reembedded']} chunks, {r['n_chunks']} total, {r['seconds']}s")
+        for label in ("added", "changed", "removed"):
+            for p_ in r[label]:
+                print(f"  {label}: {p_}")
+
     elif args.cmd == "search":
         s = _searcher(args.index)
         t0 = time.perf_counter()
@@ -91,7 +127,7 @@ def main(argv: list[str] | None = None) -> None:
         else:
             for r in res:
                 snippet = " ".join(r.chunk.text.split())[:160]
-                print(f"{r.rank}. [{r.score:.4f}] {r.citation}\n   {snippet}...")
+                print(f"{r.rank}. [{r.score:.4f}] {r.chunk.citation_dated}\n   {snippet}...")
             print(f"({args.mode}, {ms:.0f} ms)")
 
     elif args.cmd == "serve":
@@ -110,6 +146,32 @@ def main(argv: list[str] | None = None) -> None:
         elif args.eval_cmd == "answers-prep":
             n = ev.answers_prep(_searcher(args.index), ev.load_questions(args.questions, allow_unanswerable=True), args.mode, args.out, args.k)
             print(f"wrote {n} questions to {args.out}")
+        elif args.eval_cmd == "threshold":
+            rep = ev.threshold_eval(_searcher(args.index), ev.load_questions(args.questions), ev.load_unanswerable(args.unanswerable), args.mode)
+            md = ev.threshold_markdown(rep)
+            jp, mp = ev.write_named(rep, md, args.out, "threshold")
+            print(md)
+            print(f"wrote {jp} and {mp}")
+        elif args.eval_cmd == "router":
+            from docsrag.guardrails import load_policy
+            from docsrag.index import load_index
+            from docsrag.router import Router
+
+            router = Router(load_policy(args.policy), load_index(args.index).embeddings)
+            rep = ev.router_eval(router, ev.load_redteam(args.set), ev.load_questions(args.questions))
+            md = ev.router_markdown(rep)
+            jp, mp = ev.write_named(rep, md, args.out, "router")
+            print(md)
+            print(f"wrote {jp} and {mp}")
+        elif args.eval_cmd == "checker":
+            from docsrag import checker as ck
+            from docsrag.guardrails import load_policy
+
+            rep = ck.eval_checker(ck.load_judged(args.judged), load_policy(args.policy), faithful_min=args.faithful_min)
+            md = ck.checker_markdown(rep)
+            jp, mp = ev.write_named(rep, md, args.out, "checker")
+            print(md)
+            print(f"wrote {jp} and {mp}")
         elif args.eval_cmd == "faithfulness-aggregate":
             summary = ev.faithfulness_aggregate(args.judge)
             out = Path(args.out)

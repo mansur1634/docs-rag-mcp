@@ -48,6 +48,7 @@ class Chunk:
     text: str
     start: int
     end: int
+    as_of: str = ""  # ISO date the source document was last updated
 
     @property
     def heading(self) -> str:
@@ -57,6 +58,11 @@ class Chunk:
     def citation(self) -> str:
         """Citation string ``path#H1 > H2 > H3``."""
         return f"{self.source}#{self.heading}"
+
+    @property
+    def citation_dated(self) -> str:
+        """Citation with freshness: ``path#heading (as of 2026-11-01)``."""
+        return f"{self.citation} (as of {self.as_of})" if self.as_of else self.citation
 
     @property
     def index_text(self) -> str:
@@ -71,11 +77,12 @@ class Chunk:
             "text": self.text,
             "start": self.start,
             "end": self.end,
+            "as_of": self.as_of,
         }
 
     @classmethod
     def from_dict(cls, d: dict) -> "Chunk":
-        return cls(d["id"], d["source"], tuple(d["heading_path"]), d["text"], d["start"], d["end"])
+        return cls(d["id"], d["source"], tuple(d["heading_path"]), d["text"], d["start"], d["end"], d.get("as_of", ""))
 
 
 def chunk_section(section: Section, params: ChunkParams) -> list[tuple[str, int, int]]:
@@ -107,5 +114,5 @@ def chunk_sections(sections: list[Section], params: ChunkParams | None = None) -
         for text, start, end in chunk_section(sec, params):
             k = counters.get(sec.source, 0)
             counters[sec.source] = k + 1
-            chunks.append(Chunk(f"{sec.source}::{k}", sec.source, sec.heading_path, text, start, end))
+            chunks.append(Chunk(f"{sec.source}::{k}", sec.source, sec.heading_path, text, start, end, sec.as_of))
     return chunks

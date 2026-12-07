@@ -1,0 +1,11 @@
+{
+  "_note": "FICTIONAL demo data. Not a real fund, not a real price. For testing get_live_data only.",
+  "funds": {
+    "DEMO": {
+      "name": "Fictional Demo Index Fund",
+      "price": 123.45,
+      "currency": "USD",
+      "as_of": "2026-12-01T21:00:00Z"
+    }
+  }
+}

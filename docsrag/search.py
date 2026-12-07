@@ -51,6 +51,8 @@ class Result:
             "source": self.chunk.source,
             "heading_path": list(self.chunk.heading_path),
             "citation": self.citation,
+            "citation_dated": self.chunk.citation_dated,
+            "as_of": self.chunk.as_of,
         }
         if with_text:
             d["text"] = self.chunk.text

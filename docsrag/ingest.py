@@ -11,9 +11,12 @@ is installed, PDF (.pdf; one section per page).
 """
 from __future__ import annotations
 
+import datetime as _dt
 import re
 from dataclasses import dataclass
 from pathlib import Path
+
+import yaml
 
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
@@ -33,9 +36,52 @@ class Section:
     text: str
     start: int
     end: int
+    as_of: str = ""  # ISO date of the document (front matter or file mtime); "" if unknown
 
 
-def parse_markdown(source: str, content: str) -> list[Section]:
+FRONT_MATTER_RE = re.compile(r"\A\ufeff?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
+
+
+def split_front_matter(content: str) -> tuple[dict, int]:
+    """Return (metadata dict, offset where the body starts). ``({}, 0)`` when there is no valid front matter."""
+    m = FRONT_MATTER_RE.match(content)
+    if not m:
+        return {}, 0
+    try:
+        meta = yaml.safe_load(m.group(1))
+    except yaml.YAMLError:
+        return {}, 0
+    return (meta if isinstance(meta, dict) else {}), m.end()
+
+
+def _iso_date(value) -> str | None:
+    """Normalise a YAML/front-matter date value to ``YYYY-MM-DD`` (None if it is not a date)."""
+    if isinstance(value, _dt.datetime):
+        return value.date().isoformat()
+    if isinstance(value, _dt.date):
+        return value.isoformat()
+    if isinstance(value, str):
+        m = re.match(r"\s*(\d{4}-\d{2}-\d{2})", value)
+        if m:
+            try:
+                return _dt.date.fromisoformat(m.group(1)).isoformat()
+            except ValueError:
+                return None
+    return None
+
+
+def document_as_of(meta: dict, path: Path | None = None) -> str:
+    """``updated:`` then ``date:`` from front matter, else the file's modification date, else ""."""
+    for key in ("updated", "date"):
+        d = _iso_date(meta.get(key))
+        if d:
+            return d
+    if path is not None and path.exists():
+        return _dt.datetime.fromtimestamp(path.stat().st_mtime).date().isoformat()
+    return ""
+
+
+def parse_markdown(source: str, content: str, as_of: str = "") -> list[Section]:
     """Split Markdown into sections, tracking the H1 > H2 > H3 stack.
 
     Lines starting with ``#`` inside fenced code blocks (``` or ~~~) are code
@@ -46,7 +92,7 @@ def parse_markdown(source: str, content: str) -> list[Section]:
     stack: list[tuple[int, str]] = []  # (level, title)
     default = (Path(source).stem,)  # path for text that appears before any heading
     in_fence = False
-    body_start = 0
+    _, body_start = split_front_matter(content)  # front matter is metadata, not body text
     current_path: tuple[str, ...] = default
 
     def flush(end: int) -> None:
@@ -56,10 +102,10 @@ def parse_markdown(source: str, content: str) -> list[Section]:
             return
         lead = len(raw) - len(raw.lstrip())
         start = body_start + lead
-        sections.append(Section(source, current_path, stripped, start, start + len(stripped)))
+        sections.append(Section(source, current_path, stripped, start, start + len(stripped), as_of))
 
-    pos = 0
-    for line in content.splitlines(keepends=True):
+    pos = body_start
+    for line in content[body_start:].splitlines(keepends=True):
         line_end = pos + len(line)
         if FENCE_RE.match(line):
             in_fence = not in_fence
@@ -77,15 +123,15 @@ def parse_markdown(source: str, content: str) -> list[Section]:
     return sections
 
 
-def parse_text(source: str, content: str) -> list[Section]:
+def parse_text(source: str, content: str, as_of: str = "") -> list[Section]:
     stripped = content.strip()
     if not stripped:
         return []
     start = content.index(stripped[0])
-    return [Section(source, (Path(source).stem,), stripped, start, start + len(stripped))]
+    return [Section(source, (Path(source).stem,), stripped, start, start + len(stripped), as_of)]
 
 
-def parse_pdf(source: str, path: Path) -> list[Section]:
+def parse_pdf(source: str, path: Path, as_of: str = "") -> list[Section]:
     try:
         from pypdf import PdfReader
     except ImportError as exc:  # pragma: no cover - optional dependency
@@ -94,7 +140,7 @@ def parse_pdf(source: str, path: Path) -> list[Section]:
     for i, page in enumerate(PdfReader(str(path)).pages, start=1):
         text = (page.extract_text() or "").strip()
         if text:
-            out.append(Section(source, (Path(source).stem, f"page {i}"), text, 0, len(text)))
+            out.append(Section(source, (Path(source).stem, f"page {i}"), text, 0, len(text), as_of))
     return out
 
 
@@ -103,18 +149,22 @@ def list_files(docs_dir: Path) -> list[Path]:
     return sorted(p for p in docs_dir.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED)
 
 
+def load_file_sections(docs_dir: Path, path: Path) -> list[Section]:
+    """Sections of one file, each stamped with the document's ``as_of`` date."""
+    source = path.relative_to(docs_dir).as_posix()
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        return parse_pdf(source, path, document_as_of({}, path))
+    content = path.read_text(encoding="utf-8", errors="replace")
+    if suffix == ".txt":
+        return parse_text(source, content, document_as_of({}, path))
+    meta, _ = split_front_matter(content)
+    return parse_markdown(source, content, document_as_of(meta, path))
+
+
 def load_sections(docs_dir: str | Path) -> list[Section]:
     docs_dir = Path(docs_dir)
     sections: list[Section] = []
     for path in list_files(docs_dir):
-        source = path.relative_to(docs_dir).as_posix()
-        suffix = path.suffix.lower()
-        if suffix == ".pdf":
-            sections.extend(parse_pdf(source, path))
-            continue
-        content = path.read_text(encoding="utf-8", errors="replace")
-        if suffix == ".txt":
-            sections.extend(parse_text(source, content))
-        else:
-            sections.extend(parse_markdown(source, content))
+        sections.extend(load_file_sections(docs_dir, path))
     return sections

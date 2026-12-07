@@ -1,0 +1,17 @@
+# Copy to ./live_sources.yaml (or set DOCSRAG_LIVE_SOURCES). Paths are relative to this file.
+sources:
+  # Local JSON file. FICTIONAL demo value.
+  demo_fund_price:
+    type: file
+    path: live/fund_quotes.json
+    json_path: funds.DEMO.price
+    as_of_path: funds.DEMO.as_of
+
+  # GET a URL that returns JSON. Replace the URL; json_path picks the value.
+  example_http_rate:
+    type: http_json
+    url: https://example.com/api/rate
+    json_path: data.rate
+    as_of_path: data.updated      # optional; default = time of the request
+    headers: {Accept: application/json}
+    timeout: 10
