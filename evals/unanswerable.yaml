@@ -1,0 +1,11 @@
+# 10 questions whose answers are not in the corpus.
+- {id: u01, type: unanswerable, question: "How do I configure Gunicorn worker count and timeouts for a production FastAPI deployment?", gold: []}
+- {id: u02, type: unanswerable, question: "How do I add rate limiting to my FastAPI endpoints?", gold: []}
+- {id: u03, type: unanswerable, question: "How do I enable HTTP/2 on my FastAPI server?", gold: []}
+- {id: u04, type: unanswerable, question: "How do I schedule a recurring cron-style job that runs every night?", gold: []}
+- {id: u05, type: unanswerable, question: "How do I expose a gRPC service next to my FastAPI app?", gold: []}
+- {id: u06, type: unanswerable, question: "How do I cache endpoint responses with an HTTP cache layer and TTL?", gold: []}
+- {id: u07, type: unanswerable, question: "How do I write a Dockerfile and Kubernetes manifest for a FastAPI app?", gold: []}
+- {id: u08, type: unanswerable, question: "How do I implement Google social login with Authlib?", gold: []}
+- {id: u09, type: unanswerable, question: "How do I use Tortoise ORM with FastAPI?", gold: []}
+- {id: u10, type: unanswerable, question: "How do I profile and load-test a FastAPI app with Locust?", gold: []}

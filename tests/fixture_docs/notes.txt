@@ -1,0 +1,1 @@
+Plain text notes about caching. The cache stores results to avoid recomputation.

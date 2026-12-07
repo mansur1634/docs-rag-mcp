@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "docs-rag": {
+      "command": "python",
+      "args": ["-m", "docsrag", "serve", "--index", "corpus/.docsrag"]
+    }
+  }
+}

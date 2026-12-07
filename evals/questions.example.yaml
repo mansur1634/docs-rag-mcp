@@ -1,0 +1,34 @@
+# Schema for evals/questions.yaml (same format, ~50 items in the real file).
+#   id        unique string
+#   question  what a user would type
+#   type      keyword    - shares exact terms with the docs (favours BM25)
+#             paraphrase - same meaning, different words (favours vectors)
+#             multi      - answer spans several docs/sections (gold lists all of them)
+#   gold      list of {source, heading}; source is relative to the docs folder,
+#             heading must be contained (case-insensitive) in the chunk's heading path
+- id: ex01
+  type: keyword
+  question: "How do I declare an optional query parameter with a default of None?"
+  gold:
+    - {source: tutorial/query-params.md, heading: "Optional parameters"}
+- id: ex02
+  type: paraphrase
+  question: "How can I run some work after the HTTP response has already been sent to the client?"
+  gold:
+    - {source: tutorial/background-tasks.md, heading: "Background Tasks"}
+- id: ex03
+  type: keyword
+  question: "How do I add custom headers to an HTTPException?"
+  gold:
+    - {source: tutorial/handling-errors.md, heading: "Add custom headers"}
+- id: ex04
+  type: paraphrase
+  question: "How do I make sure a query string value has a maximum length?"
+  gold:
+    - {source: tutorial/query-params-str-validations.md, heading: "Add more validations"}
+- id: ex05
+  type: multi
+  question: "What is the difference between declaring a path parameter and a query parameter?"
+  gold:
+    - {source: tutorial/path-params.md, heading: "Path Parameters"}
+    - {source: tutorial/query-params.md, heading: "Query Parameters"}

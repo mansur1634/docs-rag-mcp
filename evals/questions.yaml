@@ -1,0 +1,262 @@
+# 50 eval questions: 15 keyword, 25 paraphrase, 10 multi.
+# source is relative to corpus/fastapi-docs.
+- id: q01
+  type: keyword
+  question: "What does response_model_exclude_unset do?"
+  gold:
+    - {source: tutorial/response-model.md, heading: 'Use the `response_model_exclude_unset` parameter'}
+- id: q02
+  type: keyword
+  question: "How do I disable response model generation with response_model=None while keeping my return type annotation?"
+  gold:
+    - {source: tutorial/response-model.md, heading: 'Disable Response Model'}
+- id: q03
+  type: keyword
+  question: "What does max_concurrency in Depends() do?"
+  gold:
+    - {source: advanced/advanced-dependencies.md, heading: 'Limit dependency concurrency'}
+- id: q04
+  type: keyword
+  question: "Why do I decorate get_settings with @lru_cache when reading a .env file?"
+  gold:
+    - {source: advanced/settings.md, heading: 'Creating the `Settings` only once with `lru_cache`'}
+- id: q05
+  type: keyword
+  question: "What does the convert_underscores parameter of Header do?"
+  gold:
+    - {source: tutorial/header-params.md, heading: 'Automatic conversion'}
+- id: q06
+  type: keyword
+  question: "What does use_cache=False do in Depends?"
+  gold:
+    - {source: tutorial/dependencies/sub-dependencies.md, heading: 'Using the same dependency multiple times'}
+- id: q07
+  type: keyword
+  question: "Why should I use secrets.compare_digest() when checking HTTP Basic credentials?"
+  gold:
+    - {source: advanced/security/http-basic-auth.md, heading: 'Fix it with `secrets.compare_digest()`'}
+- id: q08
+  type: keyword
+  question: "What status code does RedirectResponse use by default?"
+  gold:
+    - {source: advanced/custom-response.md, heading: '`RedirectResponse`'}
+- id: q09
+  type: keyword
+  question: "What are the minimum_size and compresslevel arguments of GZipMiddleware?"
+  gold:
+    - {source: advanced/middleware.md, heading: '`GZipMiddleware`'}
+- id: q10
+  type: keyword
+  question: "How do I use app.dependency_overrides to replace a dependency in tests?"
+  gold:
+    - {source: advanced/testing-dependencies.md, heading: 'Use the `app.dependency_overrides` attribute'}
+- id: q11
+  type: keyword
+  question: "What does root_path_in_servers=False do?"
+  gold:
+    - {source: advanced/behind-a-proxy.md, heading: 'Disable automatic server from `root_path`'}
+- id: q12
+  type: keyword
+  question: "What is the --forwarded-allow-ips CLI option for?"
+  gold:
+    - {source: advanced/behind-a-proxy.md, heading: 'Enable Proxy Forwarded Headers'}
+- id: q13
+  type: keyword
+  question: "What happens when I set strict_content_type=False?"
+  gold:
+    - {source: advanced/strict-content-type.md, heading: 'Allowing Requests Without Content-Type'}
+- id: q14
+  type: keyword
+  question: "What does Depends(scope=\"function\") change about when a yield dependency exits?"
+  gold:
+    - {source: tutorial/dependencies/dependencies-with-yield.md, heading: 'Early exit and `scope`'}
+- id: q15
+  type: keyword
+  question: "When do I need Body(embed=True) for a single Pydantic body parameter?"
+  gold:
+    - {source: tutorial/body-multiple-params.md, heading: 'Embed a single body parameter'}
+- id: q16
+  type: paraphrase
+  question: "My after-the-reply job is heavy number crunching that should run on several machines. Is the built-in helper enough?"
+  gold:
+    - {source: tutorial/background-tasks.md, heading: 'Caveat'}
+- id: q17
+  type: paraphrase
+  question: "How do I load a big machine learning model once when the server boots and free it when the server stops?"
+  gold:
+    - {source: advanced/events.md, heading: 'Lifespan'}
+- id: q18
+  type: paraphrase
+  question: "Why does my browser page on one port get blocked when it calls my backend on another port, and what has to happen for it to be allowed?"
+  gold:
+    - {source: tutorial/cors.md, heading: 'Steps'}
+- id: q19
+  type: paraphrase
+  question: "How does the app answer the browser's permission-asking request that comes before the real one?"
+  gold:
+    - {source: tutorial/cors.md, heading: 'CORS preflight requests'}
+- id: q20
+  type: paraphrase
+  question: "My route for the currently logged-in person keeps getting swallowed by the route that takes any person's ID. How do I fix that?"
+  gold:
+    - {source: tutorial/path-params.md, heading: 'Order matters'}
+- id: q21
+  type: paraphrase
+  question: "How can the URL use a parameter name with a hyphen in it when Python variable names cannot contain hyphens?"
+  gold:
+    - {source: tutorial/query-params-str-validations.md, heading: 'Alias parameters'}
+- id: q22
+  type: paraphrase
+  question: "How can I keep one URL parameter out of the generated interactive documentation?"
+  gold:
+    - {source: tutorial/query-params-str-validations.md, heading: 'Exclude parameters from OpenAPI'}
+- id: q23
+  type: paraphrase
+  question: "How can I run code on every incoming call both before and after the route handler runs, for example to time it?"
+  gold:
+    - {source: tutorial/middleware.md, heading: 'Before and after the `response`'}
+- id: q24
+  type: paraphrase
+  question: "With several wrappers stacked around my app, which one sees the incoming call first and which one sees the outgoing answer last?"
+  gold:
+    - {source: tutorial/middleware.md, heading: 'Multiple middleware execution order'}
+- id: q25
+  type: paraphrase
+  question: "What happens to a stored value when a client replaces a record but leaves one of its fields out?"
+  gold:
+    - {source: tutorial/body-updates.md, heading: 'Warning about replacing'}
+- id: q26
+  type: paraphrase
+  question: "How do I return a web page generated from a template file with values filled in?"
+  gold:
+    - {source: advanced/templates.md, heading: 'Using `Jinja2Templates`'}
+- id: q27
+  type: paraphrase
+  question: "Why can't one endpoint accept both uploaded files and a JSON payload in the same request?"
+  gold:
+    - {source: tutorial/request-files.md, heading: 'What is "Form Data"'}
+- id: q28
+  type: paraphrase
+  question: "How do I get the caller's IP address inside my handler?"
+  gold:
+    - {source: advanced/using-request-directly.md, heading: 'Use the `Request` object directly'}
+- id: q29
+  type: paraphrase
+  question: "How do I make an unticked HTML checkbox arrive as false instead of being missing?"
+  gold:
+    - {source: tutorial/request-forms.md, heading: 'Boolean Form Fields'}
+- id: q30
+  type: paraphrase
+  question: "I want to reply 200 normally but 201 when I just created the record, and still have my output filtered by the declared model. How?"
+  gold:
+    - {source: advanced/response-change-status-code.md, heading: 'Use case'}
+- id: q31
+  type: paraphrase
+  question: "Why doesn't the interactive documentation show the extra success code my endpoint sometimes sends when I build the reply by hand?"
+  gold:
+    - {source: advanced/additional-status-codes.md, heading: 'OpenAPI and API docs'}
+- id: q32
+  type: paraphrase
+  question: "How can I get nicer function names in a client library that is generated automatically from my API?"
+  gold:
+    - {source: advanced/generate-clients.md, heading: 'Custom Generate Unique ID Function'}
+- id: q33
+  type: paraphrase
+  question: "How do I run an existing Flask application inside my FastAPI project?"
+  gold:
+    - {source: advanced/wsgi.md, heading: 'Using `WSGIMiddleware`'}
+- id: q34
+  type: paraphrase
+  question: "What error does the server return when an upload is bigger than the allowed size?"
+  gold:
+    - {source: advanced/request-body-limits.md, heading: 'What counts toward the limit?'}
+- id: q35
+  type: paraphrase
+  question: "How can a browser pick up a live event feed again after the connection drops, from where it stopped?"
+  gold:
+    - {source: tutorial/server-sent-events.md, heading: 'Resuming with `Last-Event-ID`'}
+- id: q36
+  type: paraphrase
+  question: "What happens in my chat app when one user closes their browser tab, and what are the limits of the simple in-memory approach?"
+  gold:
+    - {source: advanced/websockets.md, heading: 'Handling disconnections and multiple clients'}
+- id: q37
+  type: paraphrase
+  question: "Behind a load balancer, my redirect for a missing trailing slash sends users to plain http instead of https. Why, and how do I fix it?"
+  gold:
+    - {source: advanced/behind-a-proxy.md, heading: 'Redirects with HTTPS'}
+- id: q38
+  type: paraphrase
+  question: "How do I mark a route as obsolete in the documentation without removing it?"
+  gold:
+    - {source: tutorial/path-operation-configuration.md, heading: 'Deprecate a *path operation*'}
+- id: q39
+  type: paraphrase
+  question: "Why should stored user passwords be scrambled in a way that cannot be reversed?"
+  gold:
+    - {source: tutorial/security/oauth2-jwt.md, heading: 'Why use password hashing'}
+- id: q40
+  type: paraphrase
+  question: "How do I make sure a list of labels in a request body contains no duplicates?"
+  gold:
+    - {source: tutorial/body-nested-models.md, heading: 'Set types'}
+- id: q41
+  type: multi
+  question: "How do I set a cookie from inside the handler and also change the status code, while still having my declared output model applied?"
+  gold:
+    - {source: advanced/response-cookies.md, heading: 'Use a `Response` parameter'}
+    - {source: advanced/response-change-status-code.md, heading: 'Use a `Response` parameter'}
+- id: q42
+  type: multi
+  question: "What is the difference between running a Flask app under my API and mounting a second FastAPI app at a sub-path?"
+  gold:
+    - {source: advanced/wsgi.md, heading: 'Using `WSGIMiddleware`'}
+    - {source: advanced/sub-applications.md, heading: 'Mounting a **FastAPI** application'}
+- id: q43
+  type: multi
+  question: "How do I add an X-Process-Time header to every response and make a custom header visible to JavaScript in the browser?"
+  gold:
+    - {source: tutorial/middleware.md, heading: 'Before and after the `response`'}
+    - {source: advanced/response-headers.md, heading: 'Custom Headers'}
+- id: q44
+  type: multi
+  question: "How do I replace a dependency during tests, and how do I provide different settings to the app in a test?"
+  gold:
+    - {source: advanced/testing-dependencies.md, heading: 'Use the `app.dependency_overrides` attribute'}
+    - {source: advanced/settings.md, heading: 'Settings and testing'}
+- id: q45
+  type: multi
+  question: "How does the OAuth2 password flow work with a bearer token, and why must the stored passwords be hashed?"
+  gold:
+    - {source: tutorial/security/first-steps.md, heading: 'The `password` flow'}
+    - {source: tutorial/security/oauth2-jwt.md, heading: 'Why use password hashing'}
+- id: q46
+  type: multi
+  question: "How can I expose the same router under both /api/v1 and /api/latest, and how is that different from mounting an independent app?"
+  gold:
+    - {source: tutorial/bigger-applications.md, heading: 'Include the same router multiple times with different `prefix`'}
+    - {source: tutorial/static-files.md, heading: 'What is "Mounting"'}
+- id: q47
+  type: multi
+  question: "How do I stream LLM output to a browser as server-sent events, and when should I stream raw bytes with a streaming response instead?"
+  gold:
+    - {source: tutorial/server-sent-events.md, heading: 'What are Server-Sent Events?'}
+    - {source: advanced/stream-data.md, heading: 'Use Cases'}
+- id: q48
+  type: multi
+  question: "When does the exit code of a yield dependency run, and how can I cap how many requests hold a database session at once?"
+  gold:
+    - {source: tutorial/dependencies/dependencies-with-yield.md, heading: 'Early exit and `scope`'}
+    - {source: advanced/advanced-dependencies.md, heading: 'Limit dependency concurrency'}
+- id: q49
+  type: multi
+  question: "How do I serve a CSS file from a static directory and link to it from a rendered template?"
+  gold:
+    - {source: tutorial/static-files.md, heading: 'Use `StaticFiles`'}
+    - {source: advanced/templates.md, heading: 'Templates and static files'}
+- id: q50
+  type: multi
+  question: "How do I turn off the built-in documentation pages and also leave one single endpoint out of the generated schema?"
+  gold:
+    - {source: tutorial/metadata.md, heading: 'Docs URLs'}
+    - {source: advanced/path-operation-advanced-configuration.md, heading: 'Exclude from OpenAPI'}
