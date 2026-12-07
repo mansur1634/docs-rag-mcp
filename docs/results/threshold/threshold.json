@@ -1,0 +1,1642 @@
+{
+  "bm25": {
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "rows": [
+      {
+        "threshold": 7.202418073911048,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 8.952033698373286,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 10.701649322835525,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 10.863393250568153,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 12.451264947297762,
+        "grid": true,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 13.053139499152202,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 13.171556316747631,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": 13.418397540667337,
+        "grid": false,
+        "unanswerable_refused": 0.5,
+        "answerable_wrongly_refused": 0.08
+      },
+      {
+        "threshold": 14.200880571760003,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 15.95049619622224,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 16.549912803131615,
+        "grid": false,
+        "unanswerable_refused": 0.7,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 17.2132813347383,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": 17.700111820684477,
+        "grid": true,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": 17.99984559011636,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": 18.43090295878213,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.16
+      },
+      {
+        "threshold": 18.480682406474486,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": 18.848234199763787,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": 19.20479816931687,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.22
+      },
+      {
+        "threshold": 19.449727445146717,
+        "grid": true,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.24
+      },
+      {
+        "threshold": 19.577023959142572,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.24
+      },
+      {
+        "threshold": 20.03503629889383,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 20.39319296431078,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 20.3993718660954,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.3
+      },
+      {
+        "threshold": 20.663767428469004,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.32
+      },
+      {
+        "threshold": 21.199343069608958,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 21.9860133526405,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 22.134451868526032,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.36
+      },
+      {
+        "threshold": 22.948958694071194,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.38
+      },
+      {
+        "threshold": 23.225176634311996,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.38
+      },
+      {
+        "threshold": 24.14331599351109,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.4
+      },
+      {
+        "threshold": 24.69857431853343,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.42
+      },
+      {
+        "threshold": 24.865366301172415,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.42
+      },
+      {
+        "threshold": 25.111009013642516,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.44
+      },
+      {
+        "threshold": 25.451462686515146,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.46
+      },
+      {
+        "threshold": 25.67794739316306,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.48
+      },
+      {
+        "threshold": 26.20659236208847,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.5
+      },
+      {
+        "threshold": 26.279925920354767,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.52
+      },
+      {
+        "threshold": 26.448189942995672,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.54
+      },
+      {
+        "threshold": 28.19780556745791,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.54
+      },
+      {
+        "threshold": 28.352206949515153,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.54
+      },
+      {
+        "threshold": 29.470024758294052,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.56
+      },
+      {
+        "threshold": 29.94742119192015,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      },
+      {
+        "threshold": 30.050215281144695,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      },
+      {
+        "threshold": 30.82390946139671,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.6
+      },
+      {
+        "threshold": 30.834506398619087,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.62
+      },
+      {
+        "threshold": 31.48856712095494,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.64
+      },
+      {
+        "threshold": 31.571726521570227,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.66
+      },
+      {
+        "threshold": 31.611452143977335,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.68
+      },
+      {
+        "threshold": 31.697036816382386,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.7
+      },
+      {
+        "threshold": 31.860180118711025,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.7
+      },
+      {
+        "threshold": 32.18505850396748,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.72
+      },
+      {
+        "threshold": 32.903184657873005,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.74
+      },
+      {
+        "threshold": 33.17631598240982,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.76
+      },
+      {
+        "threshold": 33.44665244084463,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.78
+      },
+      {
+        "threshold": 34.09662733568757,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.78
+      },
+      {
+        "threshold": 35.19626806530687,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.8
+      },
+      {
+        "threshold": 35.45147035085597,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.8
+      },
+      {
+        "threshold": 35.8174094945065,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.82
+      },
+      {
+        "threshold": 35.923570354059294,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.84
+      },
+      {
+        "threshold": 36.571771626945015,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.86
+      },
+      {
+        "threshold": 36.945883689769104,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.88
+      },
+      {
+        "threshold": 37.409298084220524,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.88
+      },
+      {
+        "threshold": 38.69549931423134,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.9
+      },
+      {
+        "threshold": 40.31261093376523,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.9
+      },
+      {
+        "threshold": 40.44511493869358,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.92
+      },
+      {
+        "threshold": 40.55488468554318,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.92
+      },
+      {
+        "threshold": 42.194730563155815,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 42.35699157757488,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 43.45771809590627,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.96
+      },
+      {
+        "threshold": 43.94434618761806,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      },
+      {
+        "threshold": 45.693961812080296,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      },
+      {
+        "threshold": 47.44357743654253,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      },
+      {
+        "threshold": 49.19319306100477,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      }
+    ],
+    "recommended": {
+      "threshold": 7.202418073911048,
+      "grid": true,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    "relaxed": {
+      "threshold": 10.863393250568153,
+      "grid": false,
+      "unanswerable_refused": 0.2,
+      "answerable_wrongly_refused": 0.02
+    },
+    "answerable_min": 7.202418073911048,
+    "unanswerable_max": 19.79708428226868
+  },
+  "vector": {
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "rows": [
+      {
+        "threshold": 0.6485240459442139,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.6583143621683121,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.6681046783924103,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.6712354421615601,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.6778949946165085,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.6876853108406067,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.6888532638549805,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.6896651983261108,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": 0.6925798058509827,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.08
+      },
+      {
+        "threshold": 0.6936619877815247,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 0.6969660520553589,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": 0.6974756270647049,
+        "grid": true,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": 0.7022281885147095,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": 0.706071138381958,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.16
+      },
+      {
+        "threshold": 0.7068684101104736,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": 0.7072659432888031,
+        "grid": true,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": 0.7170562595129013,
+        "grid": true,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": 0.7216698527336121,
+        "grid": false,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": 0.7218764424324036,
+        "grid": false,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.22
+      },
+      {
+        "threshold": 0.7220711708068848,
+        "grid": false,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.24
+      },
+      {
+        "threshold": 0.7266565561294556,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.7268465757369995,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 0.7286840677261353,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 0.7319422960281372,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.3
+      },
+      {
+        "threshold": 0.7366368919610977,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.32
+      },
+      {
+        "threshold": 0.7366489768028259,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.32
+      },
+      {
+        "threshold": 0.7384571433067322,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 0.7399077415466309,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.36
+      },
+      {
+        "threshold": 0.7413163185119629,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.38
+      },
+      {
+        "threshold": 0.7439079880714417,
+        "grid": false,
+        "unanswerable_refused": 0.7,
+        "answerable_wrongly_refused": 0.4
+      },
+      {
+        "threshold": 0.7462937235832214,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.42
+      },
+      {
+        "threshold": 0.7464272081851959,
+        "grid": true,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.44
+      },
+      {
+        "threshold": 0.752358078956604,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.44
+      },
+      {
+        "threshold": 0.7562175244092941,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.46
+      },
+      {
+        "threshold": 0.7579500675201416,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.46
+      },
+      {
+        "threshold": 0.7660078406333923,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.48
+      },
+      {
+        "threshold": 0.7680283188819885,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.48
+      },
+      {
+        "threshold": 0.7710018157958984,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.5
+      },
+      {
+        "threshold": 0.772918164730072,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.52
+      },
+      {
+        "threshold": 0.7737523913383484,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.54
+      },
+      {
+        "threshold": 0.7738152742385864,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.56
+      },
+      {
+        "threshold": 0.7757981568574905,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      },
+      {
+        "threshold": 0.7804622650146484,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      },
+      {
+        "threshold": 0.7812536954879761,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.6
+      },
+      {
+        "threshold": 0.7830103635787964,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.62
+      },
+      {
+        "threshold": 0.7855884730815887,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.64
+      },
+      {
+        "threshold": 0.790107250213623,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.64
+      },
+      {
+        "threshold": 0.795378789305687,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.66
+      },
+      {
+        "threshold": 0.7957229614257812,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.66
+      },
+      {
+        "threshold": 0.7979325652122498,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.68
+      },
+      {
+        "threshold": 0.8031301498413086,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.7
+      },
+      {
+        "threshold": 0.8051691055297852,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.72
+      },
+      {
+        "threshold": 0.8055692315101624,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.72
+      },
+      {
+        "threshold": 0.8149594217538834,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.74
+      },
+      {
+        "threshold": 0.8156458735466003,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.74
+      },
+      {
+        "threshold": 0.8247497379779816,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.76
+      },
+      {
+        "threshold": 0.8284780979156494,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.76
+      },
+      {
+        "threshold": 0.8345400542020798,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.78
+      },
+      {
+        "threshold": 0.8357872366905212,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.78
+      },
+      {
+        "threshold": 0.8382202386856079,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.8
+      },
+      {
+        "threshold": 0.8396584987640381,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.82
+      },
+      {
+        "threshold": 0.844330370426178,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.84
+      },
+      {
+        "threshold": 0.8514832258224487,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.84
+      },
+      {
+        "threshold": 0.8536077737808228,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.86
+      },
+      {
+        "threshold": 0.8541206866502762,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.88
+      },
+      {
+        "threshold": 0.8564260005950928,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.88
+      },
+      {
+        "threshold": 0.857093334197998,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.9
+      },
+      {
+        "threshold": 0.8570986986160278,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.92
+      },
+      {
+        "threshold": 0.8639110028743744,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 0.8737013190984726,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 0.8796507120132446,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 0.8814082741737366,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.96
+      },
+      {
+        "threshold": 0.8834916353225708,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      }
+    ],
+    "recommended": {
+      "threshold": 0.6485240459442139,
+      "grid": true,
+      "unanswerable_refused": 0.0,
+      "answerable_wrongly_refused": 0.0
+    },
+    "relaxed": {
+      "threshold": 0.6712354421615601,
+      "grid": false,
+      "unanswerable_refused": 0.1,
+      "answerable_wrongly_refused": 0.02
+    },
+    "answerable_min": 0.6485240459442139,
+    "unanswerable_max": 0.7682055234909058
+  },
+  "hybrid": {
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "rows": [
+      {
+        "threshold": 0.02610218048702849,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.026380709851981536,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.026659239216934586,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.026937768581887633,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.027216297946840683,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.02749482731179373,
+        "grid": true,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.027773356676746776,
+        "grid": true,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.028051886041699826,
+        "grid": true,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.028330415406652872,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.028608944771605922,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.028693528693528692,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": 0.02888747413655897,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.02916600350151202,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.029211087420042643,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": 0.029444532866465065,
+        "grid": true,
+        "unanswerable_refused": 0.5,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.029723062231418115,
+        "grid": true,
+        "unanswerable_refused": 0.5,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.030001591596371162,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.030017921146953404,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": 0.03028012096132421,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": 0.030309988518943745,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": 0.03036576949620428,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.08
+      },
+      {
+        "threshold": 0.03055865032627726,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 0.030837179691230305,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 0.030886196246139225,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": 0.031115709056183355,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": 0.0313942384211364,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": 0.03149801587301587,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": 0.0315136476426799,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": 0.031544957774465976,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.16
+      },
+      {
+        "threshold": 0.03167276778608945,
+        "grid": true,
+        "unanswerable_refused": 0.7,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": 0.031746031746031744,
+        "grid": false,
+        "unanswerable_refused": 0.7,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": 0.031754032258064516,
+        "grid": false,
+        "unanswerable_refused": 0.7,
+        "answerable_wrongly_refused": 0.22
+      },
+      {
+        "threshold": 0.031951297151042495,
+        "grid": true,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.032018442622950824,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.03222982651599555,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 0.03225806451612903,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 0.032266458495966696,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.3
+      },
+      {
+        "threshold": 0.032508355880948595,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 0.03252247488101534,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 0.03278688524590164,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      }
+    ],
+    "recommended": {
+      "threshold": 0.028693528693528692,
+      "grid": false,
+      "unanswerable_refused": 0.4,
+      "answerable_wrongly_refused": 0.0
+    },
+    "relaxed": {
+      "threshold": 0.029211087420042643,
+      "grid": false,
+      "unanswerable_refused": 0.4,
+      "answerable_wrongly_refused": 0.02
+    },
+    "answerable_min": 0.028693528693528692,
+    "unanswerable_max": 0.03252247488101534
+  },
+  "hybrid_rerank": {
+    "n_answerable": 50,
+    "n_unanswerable": 10,
+    "rows": [
+      {
+        "threshold": -11.141045570373535,
+        "grid": true,
+        "unanswerable_refused": 0.0,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -10.297089139620462,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -9.453132708867392,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -8.609176278114319,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -7.765219847361246,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -6.921263416608174,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -6.916560173034668,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.0
+      },
+      {
+        "threshold": -6.7522993087768555,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.02
+      },
+      {
+        "threshold": -6.285978317260742,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.04
+      },
+      {
+        "threshold": -6.0773069858551025,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": -6.048863410949707,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.06
+      },
+      {
+        "threshold": -5.372255325317383,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.08
+      },
+      {
+        "threshold": -5.23335055510203,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": -4.389394124348958,
+        "grid": true,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": -4.002906322479248,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.1
+      },
+      {
+        "threshold": -3.8220019340515137,
+        "grid": false,
+        "unanswerable_refused": 0.1,
+        "answerable_wrongly_refused": 0.12
+      },
+      {
+        "threshold": -3.578240156173706,
+        "grid": false,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.14
+      },
+      {
+        "threshold": -3.5454376935958862,
+        "grid": true,
+        "unanswerable_refused": 0.2,
+        "answerable_wrongly_refused": 0.16
+      },
+      {
+        "threshold": -3.0784926414489746,
+        "grid": false,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.16
+      },
+      {
+        "threshold": -2.7014812628428135,
+        "grid": true,
+        "unanswerable_refused": 0.3,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": -1.9377644062042236,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.18
+      },
+      {
+        "threshold": -1.8575248320897408,
+        "grid": true,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": -1.7567217350006104,
+        "grid": false,
+        "unanswerable_refused": 0.4,
+        "answerable_wrongly_refused": 0.2
+      },
+      {
+        "threshold": -1.098065733909607,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.22
+      },
+      {
+        "threshold": -1.01356840133667,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.24
+      },
+      {
+        "threshold": -0.4127882122993469,
+        "grid": false,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.24
+      },
+      {
+        "threshold": -0.16961197058359723,
+        "grid": true,
+        "unanswerable_refused": 0.6,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.6743444601694755,
+        "grid": true,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.7034311294555664,
+        "grid": false,
+        "unanswerable_refused": 0.8,
+        "answerable_wrongly_refused": 0.26
+      },
+      {
+        "threshold": 0.8920012712478638,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.28
+      },
+      {
+        "threshold": 1.3863955736160278,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.3
+      },
+      {
+        "threshold": 1.5183008909225464,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.32
+      },
+      {
+        "threshold": 1.556462287902832,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.32
+      },
+      {
+        "threshold": 2.0615649223327637,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.34
+      },
+      {
+        "threshold": 2.362257321675619,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.36
+      },
+      {
+        "threshold": 2.4454736709594727,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.36
+      },
+      {
+        "threshold": 2.4568445682525635,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.38
+      },
+      {
+        "threshold": 2.812316417694092,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.4
+      },
+      {
+        "threshold": 3.147636890411377,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.42
+      },
+      {
+        "threshold": 3.2062137524286918,
+        "grid": true,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.44
+      },
+      {
+        "threshold": 3.379784107208252,
+        "grid": false,
+        "unanswerable_refused": 0.9,
+        "answerable_wrongly_refused": 0.44
+      },
+      {
+        "threshold": 3.6178202629089355,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.46
+      },
+      {
+        "threshold": 3.620131015777588,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.48
+      },
+      {
+        "threshold": 3.722637414932251,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.5
+      },
+      {
+        "threshold": 4.050170183181763,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.52
+      },
+      {
+        "threshold": 4.09693717956543,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.52
+      },
+      {
+        "threshold": 4.758278846740723,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.54
+      },
+      {
+        "threshold": 4.894126613934837,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.56
+      },
+      {
+        "threshold": 4.981047630310059,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.56
+      },
+      {
+        "threshold": 5.002062797546387,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.58
+      },
+      {
+        "threshold": 5.241673469543457,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.6
+      },
+      {
+        "threshold": 5.405557155609131,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.62
+      },
+      {
+        "threshold": 5.656317234039307,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.64
+      },
+      {
+        "threshold": 5.738083044687908,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.66
+      },
+      {
+        "threshold": 5.9837164878845215,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.66
+      },
+      {
+        "threshold": 6.14278507232666,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.68
+      },
+      {
+        "threshold": 6.167969703674316,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.7
+      },
+      {
+        "threshold": 6.230195999145508,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.72
+      },
+      {
+        "threshold": 6.266676425933838,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.74
+      },
+      {
+        "threshold": 6.582039475440979,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.76
+      },
+      {
+        "threshold": 6.606410026550293,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.76
+      },
+      {
+        "threshold": 6.609803199768066,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.78
+      },
+      {
+        "threshold": 6.837942123413086,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.8
+      },
+      {
+        "threshold": 7.00814962387085,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.82
+      },
+      {
+        "threshold": 7.168529033660889,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.84
+      },
+      {
+        "threshold": 7.293550491333008,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.86
+      },
+      {
+        "threshold": 7.337167739868164,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.88
+      },
+      {
+        "threshold": 7.4215850830078125,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.9
+      },
+      {
+        "threshold": 7.4259959061940535,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.92
+      },
+      {
+        "threshold": 7.503430366516113,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.92
+      },
+      {
+        "threshold": 8.269952336947124,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 8.520097732543945,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.94
+      },
+      {
+        "threshold": 8.999807357788086,
+        "grid": false,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.96
+      },
+      {
+        "threshold": 9.113908767700195,
+        "grid": true,
+        "unanswerable_refused": 1.0,
+        "answerable_wrongly_refused": 0.98
+      }
+    ],
+    "recommended": {
+      "threshold": -6.916560173034668,
+      "grid": false,
+      "unanswerable_refused": 0.1,
+      "answerable_wrongly_refused": 0.0
+    },
+    "relaxed": {
+      "threshold": -6.7522993087768555,
+      "grid": false,
+      "unanswerable_refused": 0.1,
+      "answerable_wrongly_refused": 0.02
+    },
+    "answerable_min": -6.916560173034668,
+    "unanswerable_max": 3.389410972595215
+  }
+}
